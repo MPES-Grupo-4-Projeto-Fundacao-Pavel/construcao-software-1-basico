@@ -4,7 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cadastro de Pessoas · Grupo 4</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: #f5f7fa;
+            color: #1f2933;
+            margin: 0;
+        }
+
+        main {
+            max-width: 720px;
+            margin: 2rem auto;
+            padding: 1.5rem 2rem;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+        }
+
+        h1 { margin-bottom: .2rem; }
+        h2 { font-size: 1.1rem; margin-top: 2rem; }
+        .sub { color: #616e7c; margin-top: 0; }
+
+        form {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: .6rem 1rem;
+            align-items: center;
+        }
+
+        input {
+            font: inherit;
+            padding: .45rem .6rem;
+            border: 1px solid #cbd2d9;
+            border-radius: 6px;
+        }
+
+        button {
+            grid-column: 2;
+            justify-self: start;
+            font: inherit;
+            padding: .5rem 1.4rem;
+            border: 0;
+            border-radius: 6px;
+            background: #0b6e4f;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        button:hover { background: #095c42; }
+
+        .aviso { padding: .6rem .9rem; border-radius: 6px; }
+        .aviso.ok { background: #e3f9e5; color: #0b6e4f; }
+        .aviso.erro { background: #ffe3e3; color: #a61b1b; }
+
+        table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+        th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #e4e7eb; }
+        th { background: #f0f4f8; }
+        .vazio { color: #616e7c; }
+    </style>
 </head>
 <body>
     <main>

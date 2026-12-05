@@ -27,10 +27,10 @@ def cliente(csv):
     return app.test_client()
 
 
-def test_cria_csv_automaticamente(cliente, csv):
+def test_cria_csv_automaticamente(csv):
+    # O arquivo nasce quando a aplicação sobe, antes de qualquer acesso à página.
     assert not csv.exists()
-    resposta = cliente.get("/")
-    assert resposta.status_code == 200
+    app_final.criar_app(csv)
     assert csv.exists()
     assert list(pd.read_csv(csv).columns) == ["nome", "idade", "telefone", "endereco", "hobby"]
 

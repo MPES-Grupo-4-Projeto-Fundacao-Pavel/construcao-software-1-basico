@@ -11,7 +11,7 @@ flowchart LR
     usuario(["Usuário"])
 
     subgraph cliente["Cliente (navegador)"]
-        html["templates/index.html<br/>formulário + tabela<br/>static/estilo.css"]
+        html["templates/index.html<br/>formulário + tabela"]
     end
 
     subgraph servidor["Servidor Flask (app.py)"]
@@ -36,9 +36,11 @@ flowchart LR
 |---|---|
 | Formulário HTML com `POST` comum, sem JavaScript | É o que o enunciado pede (slide 50), funciona sem script e o navegador já bloqueia campo vazio com `required`. |
 | Validação também no servidor (`Pessoa.do_formulario`) | O `required` do HTML pode ser contornado. O servidor é quem garante que nada incompleto vai para o CSV. |
+| Tudo em `app.py`, separado em classes | Segue a estrutura de pastas do slide 54 (`app.py`, `data/`, `templates/index.html`). Dentro do arquivo, domínio, persistência e rotas ficam em blocos separados. |
 | Persistência separada das rotas (`CadastroCSV`) | As rotas não sabem que existe um CSV. Trocar por banco de dados mexe numa classe só. Também permite testar com um arquivo temporário. |
 | `concat` de um DataFrame novo com o existente | É o que o enunciado pede (Pandas e concatenação). Para o volume da disciplina é suficiente. Ver limitações no README. |
 | Redirect depois do `POST` (padrão Post/Redirect/Get) | Apertar F5 depois de salvar não duplica o cadastro. |
+| CSV criado na subida da aplicação | `criar_app` chama `garantir_arquivo`, então `data/dados.csv` existe antes do primeiro acesso. |
 | Telefone gravado e lido como texto | Mantém o zero à esquerda (`081...`), que viraria número e se perderia. |
 
 ## 2. Diagrama de casos de uso

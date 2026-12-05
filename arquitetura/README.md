@@ -69,11 +69,9 @@ arquitetura-basico-flask-pandas/
 ├── Dockerfile                imagem única com Python 3.12, Flask e Pandas
 ├── docker-compose.yml        serviços cadastro, exercicios-flask, pandas e testes
 ├── projeto_final/            trabalho final
-│   ├── app.py                rotas Flask
-│   ├── cadastro.py           classes Pessoa (validação) e CadastroCSV (Pandas)
-│   ├── data/                 dados.csv é criado aqui automaticamente
-│   ├── templates/index.html  formulário e tabela
-│   └── static/estilo.css
+│   ├── app.py                classes Pessoa (validação) e CadastroCSV (Pandas) e rotas Flask
+│   ├── data/                 dados.csv é criado aqui quando a aplicação sobe
+│   └── templates/index.html  formulário, tabela e estilo da página
 ├── exercicios/
 │   ├── pandas/               alunos.py, produtos.py, relatorios.py, leitura.py e dados/ (CSVs da aula)
 │   └── flask/                app.py com as rotas dos exercícios e templates/index.html
@@ -202,16 +200,16 @@ Requisitos do enunciado do trabalho final (aula 3, slides 54 e 55). Os testes au
 
 | Requisito | Procedimento | Esperado | Obtido | Situação |
 |---|---|---|---|---|
-| Criar o CSV automaticamente | `test_cria_csv_automaticamente` | `data/dados.csv` criado no primeiro acesso, com cabeçalho | criado com `nome, idade, telefone, endereco, hobby` | ✅ |
+| Criar o CSV automaticamente | `test_cria_csv_automaticamente` | `data/dados.csv` criado quando a aplicação sobe, com cabeçalho | criado com `nome, idade, telefone, endereco, hobby` | ✅ |
 | Formulário com nome, idade, telefone, endereço e hobby obrigatórios | `test_formulario_tem_os_cinco_campos_obrigatorios` | 5 campos com `required` e botão Salvar | 5 campos e botão presentes | ✅ |
 | Cadastro salva corretamente no CSV | `test_salva_cadastro_no_csv_e_confirma` e teste manual | linha gravada com os 5 valores | gravada; telefone `081...` e endereço com vírgula preservados | ✅ |
 | Não sobrescrever dados existentes | `test_nao_sobrescreve_registros_anteriores` | 3 cadastros resultam em 3 linhas, na ordem | 3 linhas, na ordem | ✅ |
-| Pandas: uso de DataFrame e concatenação | revisão de `cadastro.py` | `pd.DataFrame`, `pd.concat` e `to_csv` | `CadastroCSV.salvar` usa os três | ✅ |
+| Pandas: uso de DataFrame e concatenação | revisão de `app.py` | `pd.DataFrame`, `pd.concat` e `to_csv` | `CadastroCSV.salvar` usa os três | ✅ |
 | Página de confirmação ou recarga | `test_salva_cadastro_no_csv_e_confirma` | mensagem de sucesso depois de salvar | "Cadastro de NOME salvo com sucesso" e tabela atualizada | ✅ |
 | Campos obrigatórios validados também no servidor | `test_recusa_campo_vazio` (5 casos) | HTTP 400 e nada gravado | 400 e CSV vazio nos 5 casos | ✅ |
 | Idade válida | `test_recusa_idade_invalida` (4 casos) | `abc`, `-1`, `200` e `3.5` recusados | 400 nos 4 casos | ✅ |
 | Executar em qualquer máquina | `docker compose up --build`, `run --rm testes` e `run --rm pandas` | cadastro em :5001 e exercícios em :5002 | cadastro gravou no CSV do host; 25 testes passaram no container | ✅ |
-| Separação entre templates e backend | revisão da estrutura | HTML em `templates/`, CSS em `static/`, Python fora deles | conforme a [estrutura](#estrutura) | ✅ |
+| Separação entre templates e backend | revisão da estrutura | HTML (com o estilo) em `templates/`, Python em `app.py`, igual à estrutura do slide 54 | conforme a [estrutura](#estrutura) | ✅ |
 | Exercícios de Pandas | `test_alunos`, `test_produtos`, `test_relatorios`, `test_acentos_lidos_corretamente` | respostas da tabela de resultados | conferem | ✅ |
 | Exercícios de Flask | `test_pagina_e_rotas_get`, `test_saudacao_get_e_post`, `test_verificar_idade*` | respostas JSON dos slides | conferem, e também no navegador | ✅ |
 
@@ -228,6 +226,7 @@ Requisitos do enunciado do trabalho final (aula 3, slides 54 e 55). Os testes au
 | Versão | Data | O que fechou |
 |---|---|---|
 | v1.0.0 | 05/12/2026 | trabalho final, exercícios das aulas 2 e 3, testes e arquitetura |
+| v1.0.1 | 05/12/2026 | `projeto_final/` idêntico à estrutura do slide 54 e CSV criado na subida |
 
 Detalhes no [CHANGELOG](CHANGELOG.md).
 

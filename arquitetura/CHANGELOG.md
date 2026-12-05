@@ -2,6 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões no [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.1] - 2026-12-05
+
+### Alterado
+
+- `projeto_final/` segue exatamente a estrutura do slide 54: `app.py`, `data/` e `templates/index.html`. As classes `Pessoa` e `CadastroCSV` passaram de `cadastro.py` para dentro do `app.py`, com o mesmo desenho. O CSS saiu de `static/estilo.css` e foi para dentro do `index.html`.
+- `data/dados.csv` passa a ser criado quando a aplicação sobe, e não só no primeiro acesso à página.
+
 ## [1.0.0] - 2026-12-05
 
 ### Adicionado
