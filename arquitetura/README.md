@@ -17,7 +17,7 @@ Trabalho da disciplina de **Arquitetura (Básico)**: uma aplicação web em Flas
 | Arquitetura: componentes, casos de uso com ficha, classes e sequência | [`docs/arquitetura.md`](docs/arquitetura.md) e seção [Arquitetura](#arquitetura) | feito |
 | Exercícios de Pandas (aula 2) | [`exercicios/pandas/`](exercicios/pandas/) | feito |
 | Exercícios de Flask (aula 3) | [`exercicios/flask/`](exercicios/flask/) | feito |
-| Testes automatizados | [`tests/`](tests/) e seção [Checklist de requisitos e evidências](#checklist-de-requisitos-e-evidências) | 24 testes passando |
+| Testes automatizados | [`tests/`](tests/) e seção [Checklist de requisitos e evidências](#checklist-de-requisitos-e-evidências) | 25 testes passando |
 | Atividades de sexta: caso de uso "Acessar o Instagram" e diagrama de classes da locadora | [`docs/atividades-sexta/`](docs/atividades-sexta/) | entregues no Classroom em 04/12 |
 | Docker: aplicação inteira com um comando | [`Dockerfile`](Dockerfile) e [`docker-compose.yml`](docker-compose.yml) | feito |
 | CHANGELOG e versão | [`CHANGELOG.md`](CHANGELOG.md) e seção [Versões](#versões) | feito |
@@ -100,7 +100,7 @@ Os exercícios de Pandas e os testes rodam sob demanda:
 
 ```bash
 docker compose run --rm pandas   # 3 exercícios de Pandas, relatórios em exercicios/pandas/saida/
-docker compose run --rm testes   # 24 testes automatizados
+docker compose run --rm testes   # 25 testes automatizados
 ```
 
 As portas do computador são 5001 e 5002 porque, no macOS, a 5000 é do AirPlay. Dentro do container o Flask roda na 5000.
@@ -164,11 +164,12 @@ Resultados com os dados da aula:
 Os CSVs do professor vêm do Excel no Windows, por isso `leitura.py` lê todos da mesma forma:
 
 - separador `;`;
-- encoding `cp1252`;
 - vírgula como separador decimal;
 - nomes de coluna normalizados para minúsculas.
 
 Lidos com as opções padrão do `read_csv`, que é o que o gabarito do slide 69 faz, os arquivos dão erro de encoding.
+
+O encoding também muda de arquivo para arquivo. O `categorias.csv` está em `cp1252`, mas o `produtos.csv` foi salvo em `cp850`, o padrão antigo do DOS. Lido como `cp1252`, que é o que os slides usam, "Calças" vira "Cal‡as". Por isso o `leitura.py` define o encoding de cada arquivo.
 
 ### Exercícios de Flask
 
@@ -197,7 +198,7 @@ Os testes usam um CSV temporário, então não mexem no `dados.csv` de verdade.
 
 ## Checklist de requisitos e evidências
 
-Requisitos do enunciado do trabalho final (aula 3, slides 54 e 55). Os testes automatizados foram rodados em 05/12/2026 e deram 24 aprovados. O teste manual foi feito no navegador, no mesmo dia, com um cadastro de exemplo.
+Requisitos do enunciado do trabalho final (aula 3, slides 54 e 55). Os testes automatizados foram rodados em 05/12/2026 e deram 25 aprovados. O teste manual foi feito no navegador, no mesmo dia, com um cadastro de exemplo.
 
 | Requisito | Procedimento | Esperado | Obtido | Situação |
 |---|---|---|---|---|
@@ -209,9 +210,9 @@ Requisitos do enunciado do trabalho final (aula 3, slides 54 e 55). Os testes au
 | Página de confirmação ou recarga | `test_salva_cadastro_no_csv_e_confirma` | mensagem de sucesso depois de salvar | "Cadastro de NOME salvo com sucesso" e tabela atualizada | ✅ |
 | Campos obrigatórios validados também no servidor | `test_recusa_campo_vazio` (5 casos) | HTTP 400 e nada gravado | 400 e CSV vazio nos 5 casos | ✅ |
 | Idade válida | `test_recusa_idade_invalida` (4 casos) | `abc`, `-1`, `200` e `3.5` recusados | 400 nos 4 casos | ✅ |
-| Executar em qualquer máquina | `docker compose up --build`, `run --rm testes` e `run --rm pandas` | cadastro em :5001 e exercícios em :5002 | cadastro gravou no CSV do host; 24 testes passaram no container | ✅ |
+| Executar em qualquer máquina | `docker compose up --build`, `run --rm testes` e `run --rm pandas` | cadastro em :5001 e exercícios em :5002 | cadastro gravou no CSV do host; 25 testes passaram no container | ✅ |
 | Separação entre templates e backend | revisão da estrutura | HTML em `templates/`, CSS em `static/`, Python fora deles | conforme a [estrutura](#estrutura) | ✅ |
-| Exercícios de Pandas | `test_alunos`, `test_produtos`, `test_relatorios` | respostas da tabela de resultados | conferem | ✅ |
+| Exercícios de Pandas | `test_alunos`, `test_produtos`, `test_relatorios`, `test_acentos_lidos_corretamente` | respostas da tabela de resultados | conferem | ✅ |
 | Exercícios de Flask | `test_pagina_e_rotas_get`, `test_saudacao_get_e_post`, `test_verificar_idade*` | respostas JSON dos slides | conferem, e também no navegador | ✅ |
 
 ## Limitações
@@ -220,7 +221,7 @@ Requisitos do enunciado do trabalho final (aula 3, slides 54 e 55). Os testes au
 - **Desempenho:** regravar o arquivo inteiro a cada cadastro fica lento com dezenas de milhares de linhas.
 - **Sem edição nem exclusão:** o enunciado pede só o cadastro.
 - **Sem autenticação:** qualquer pessoa com acesso ao endereço consegue cadastrar.
-- **Dados da aula com inconsistências:** em `produtos.csv`, o produto 21 ("Camisas Polo Sport") está na categoria Tênis. Há 9 descrições repetidas com fornecedores diferentes e um "Camias polo". Os relatórios mostram os dados como vieram, sem corrigir.
+- **Dados da aula com inconsistências:** em `produtos.csv`, os produtos 21 e 30 ("Camisas Polo Sport") estão na categoria Tênis e o 5 ("Jaqueta de basquete") está em Botas. Há 9 descrições repetidas com fornecedores diferentes e um "Camias polo". Os relatórios mostram os dados como vieram, sem corrigir.
 
 ## Versões
 

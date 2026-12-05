@@ -28,6 +28,14 @@ def test_produtos():
     assert r["fornecedor_top"] == (9, "Havan", 5)
 
 
+def test_acentos_lidos_corretamente():
+    # produtos.csv está em cp850 e categorias.csv em cp1252: os dois precisam dar "Calças".
+    df = relatorios.unir_bases()
+    assert "Calças jeans" in set(df["descricao"])
+    assert "Calças" in set(df["nome_categoria"])
+    assert not df["descricao"].str.contains("‡").any()
+
+
 def test_relatorios():
     r = relatorios.gerar_relatorios()
     assert len(r["relatorio1"]) == 30

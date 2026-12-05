@@ -10,6 +10,6 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Exercícios de Pandas da aula 2 (`exercicios/pandas/`): alunos, análise de produtos e quatro relatórios com `merge`.
 - Exercícios de Flask da aula 3 (`exercicios/flask/`): data do servidor, mensagem, saudação por GET e POST, e verificação de idade.
 - Docker: `Dockerfile` e `docker-compose.yml`. Um comando sobe o cadastro (porta 5001) e os exercícios de Flask (porta 5002). Os exercícios de Pandas e os testes rodam sob demanda.
-- 24 testes automatizados com pytest (`tests/`).
+- 25 testes automatizados com pytest (`tests/`).
 - Documentação de arquitetura com diagramas de componentes, casos de uso com ficha, classes e sequência (`docs/arquitetura.md`).
 - Atividades de sexta entregues no Classroom: caso de uso "Acessar o Instagram" e diagrama de classes da locadora (`docs/atividades-sexta/`).
