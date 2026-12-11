@@ -1,0 +1,40 @@
+# docker compose up --build   →  sobe o cadastro (porta 5001) e os exercícios de Flask (porta 5002)
+# docker compose run --rm pandas   →  roda os 3 exercícios de Pandas
+# docker compose run --rm testes   →  roda os testes automatizados
+#
+# As portas do computador são 5001 e 5002 porque no macOS a 5000 é do AirPlay.
+
+x-imagem: &imagem
+  build: .
+  image: construcao-software-arquitetura
+
+services:
+  cadastro:
+    <<: *imagem
+    working_dir: /app/projeto_final
+    command: flask --app app run --host 0.0.0.0 --port 5000
+    ports:
+      - "5001:5000"
+    volumes:
+      # O dados.csv fica no seu computador, em projeto_final/data/, e sobrevive ao container.
+      - ./projeto_final/data:/app/projeto_final/data
+
+  exercicios-flask:
+    <<: *imagem
+    working_dir: /app/exercicios/flask
+    command: flask --app app run --host 0.0.0.0 --port 5000
+    ports:
+      - "5002:5000"
+
+  pandas:
+    <<: *imagem
+    profiles: ["ferramentas"]
+    working_dir: /app/exercicios/pandas
+    command: sh -c "python alunos.py && echo && python produtos.py && echo && python relatorios.py"
+    volumes:
+      - ./exercicios/pandas/saida:/app/exercicios/pandas/saida
+
+  testes:
+    <<: *imagem
+    profiles: ["ferramentas"]
+    command: python -m pytest -v

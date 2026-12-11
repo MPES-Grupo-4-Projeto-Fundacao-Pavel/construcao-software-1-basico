@@ -1,6 +1,6 @@
 import pandas as pd
 
-df = pd.read_csv('produtos.csv', sep=';', encoding='cp1252', decimal=',')
+df = pd.read_csv('../dados/produtos.csv', sep=';', encoding='cp850', decimal=',')
 
 # Remover espaços dos nomes das colunas
 df.columns = df.columns.str.strip()
