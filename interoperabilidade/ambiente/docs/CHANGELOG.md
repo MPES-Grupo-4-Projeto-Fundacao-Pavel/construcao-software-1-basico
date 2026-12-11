@@ -2,7 +2,7 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [Versionamento Semântico](https://semver.org/lang/pt-BR/). Cada versão fecha uma sprint da especificação da disciplina.
 
-## [1.1.0] — 28/11/2026 · Fechamento da entrega
+## [1.1.0] - 28/11/2026 · Fechamento da entrega
 
 ### Adicionado
 - Buzzer na saída servo (GPIO 25, achado com o sketch `descobrir-buzzer`): sirene no alarme, som de reconhecimento, de partida, de comando recebido e de gesto, tocados numa tarefa própria para não travar o loop. Só no modo Nuvem: no modo BLE a memória não comporta a tarefa do som, e a placa reiniciava.
@@ -18,7 +18,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 ### Não concluído
 - Publicação no Lattes.
 
-## [1.0.0] — 28/11/2026 · Sprint 4: comandos, alarmes e fechamento
+## [1.0.0] - 28/11/2026 · Sprint 4: comandos, alarmes e fechamento
 
 ### Adicionado
 - Comandos do dashboard com confirmação (RF08/RF09): cor do LED, mensagem no OLED e corte de RSSI. O dashboard escreve o comando no Firebase, a placa (modo Nuvem) executa e marca como executado, e o dashboard mostra a confirmação.
@@ -34,12 +34,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Bluetooth remoto: a placa não força o pareamento ao conectar, então os comandos pelo Bluetooth são recusados.
 - Reconexão automática do Wi-Fi (RNF01) não foi testada derrubando a rede.
 
-## [0.4.0] — 28/11/2026 · Sprint 3: dashboard de monitoramento
+## [0.4.0] - 28/11/2026 · Sprint 3: dashboard de monitoramento
 
 ### Adicionado
 - Dashboard na nuvem (`dashboard/`): lê o Firebase e mostra os sensores em tempo real, o estado online/offline (offline após 15 s sem atualização) e gráficos históricos de temperatura, umidade e som com filtro de período (RF06/RF07).
 
-## [0.3.0] — 28/11/2026 · Sprint 2: conectividade e dados
+## [0.3.0] - 28/11/2026 · Sprint 2: conectividade e dados
 
 ### Adicionado
 - Envio à nuvem (Firebase Realtime Database) no modo Nuvem: estado atual a cada 5 s e histórico a cada 1 min com data e hora do servidor (RF04/RF05).
@@ -47,7 +47,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Modelo de dados e regras de acesso do Firebase (`firebase/`).
 - Acesso remoto por Bluetooth LE (Nordic UART Service) protegido por PIN: documento do contrato (`docs/bluetooth-remoto.md`), servidor no firmware e cliente Web Bluetooth na aba Bluetooth do painel. Nome e PIN vêm do `.env`, fora do Git.
 
-## [0.2.0] — 28/11/2026 · Sprint 1: dispositivo e interface local
+## [0.2.0] - 28/11/2026 · Sprint 1: dispositivo e interface local
 
 ### Adicionado
 - Botão físico (GPIO 27) alterna o modo do display entre Sensores, BLE e Wi-Fi.
@@ -56,7 +56,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - OLED espelha os números do painel, para o display e o dashboard baterem.
 - Firmware em PlatformIO (`firmware/`), compilável a partir do repositório.
 
-## [0.1.0] — 28/11/2026 · Sprint 0: concepção
+## [0.1.0] - 28/11/2026 · Sprint 0: concepção
 
 ### Adicionado
 - Documento de especificação com ideação (`docs/especificacao.md`).

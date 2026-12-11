@@ -3,7 +3,7 @@
 Trabalho da disciplina de **Arquitetura (Básico)**: uma aplicação web em Flask que recebe os dados de uma pessoa por um formulário HTML e os guarda num arquivo CSV usando Pandas, sem apagar os cadastros anteriores. Estão aqui também os exercícios de Pandas e de Flask feitos em aula.
 
 **Módulo:** Construção de Software I (Básico), MPES 2026.2, CESAR School
-**Grupo:** Grupo 4 · Projeto Fundação Pável
+**Grupo:** Grupo 4 · Projeto Fundação Pavel
 **Professor:** Walter Seiffert
 **Aulas:** 04/12/2026 (sex) e 05/12/2026 (sáb), online
 **Horários:** Sexta: 14h às 17h e 18h às 21h · Sábado: 08h às 12h e 13h às 18h

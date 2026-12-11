@@ -30,7 +30,7 @@ volatile int uiBleTotal = 0, uiBleCritico = 0, uiWifiTotal = 0, uiWifiInseg = 0;
 volatile float ultTemp = 0, ultUmid = 0;     // últimas leituras, para a tela de sensores
 volatile int modoTela = 1;                   // 0 sensores, 1 BLE, 2 Wi-Fi: a página escolhe pela aba, o botão alterna
 
-// Acesso remoto por Bluetooth (Nordic UART Service) — ver docs/bluetooth-remoto.md
+// Acesso remoto por Bluetooth (Nordic UART Service), ver docs/bluetooth-remoto.md
 #define NUS_SERVICE "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"
 #define NUS_RX      "6E400002-B5A3-F393-E0A9-E50E24DCCA9E"
 #define NUS_TX      "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"

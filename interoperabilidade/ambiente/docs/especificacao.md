@@ -12,7 +12,7 @@
 
 **Usuário-alvo.** O técnico ou professor responsável pelo laboratório, que precisa ver o estado de longe (dashboard) e agir perto (placa).
 
-**Solução proposta.** Uma sentinela baseada na BlackBoard Wisdom que mede o ambiente, detecta violação física pelo acelerômetro e presença pelo sensor de proximidade, sinaliza o estado no LED RGB, no bar graph e no OLED, envia tudo à nuvem a cada poucos segundos e recebe comandos do dashboard. Como diferencial — e amarrando o tema de Interoperabilidade — ela também faz uma **auditoria passiva de rádio** (BLE e Wi-Fi) do ambiente, apontando dispositivos e redes com falhas de segurança por perto.
+**Solução proposta.** Uma sentinela baseada na BlackBoard Wisdom que mede o ambiente, detecta violação física pelo acelerômetro e presença pelo sensor de proximidade, sinaliza o estado no LED RGB, no bar graph e no OLED, envia tudo à nuvem a cada poucos segundos e recebe comandos do dashboard. Como diferencial, e amarrando o tema de Interoperabilidade, ela também faz uma **auditoria passiva de rádio** (BLE e Wi-Fi) do ambiente, apontando dispositivos e redes com falhas de segurança por perto.
 
 ## 2. Ideação
 
@@ -61,13 +61,13 @@
 | F08 | Envio à nuvem | Alta | Wi-Fi | v0.3.0 | O estado atual chega ao Firebase a cada 5 s, com data e hora |
 | F09 | Histórico | Alta | Wi-Fi | v0.3.0 | Uma amostra por minuto fica gravada em `history` com data e hora |
 | F10 | Reconexão e offline | Alta | Wi-Fi, OLED | v0.3.0 | Sem internet, o alarme local segue; ao voltar a rede, reconecta sozinho |
-| F11 | Dashboard em tempo real | Alta | — | v0.4.0 | A leitura muda no dashboard sem recarregar a página |
-| F12 | Online/offline no painel | Alta | — | v0.4.0 | O dashboard mostra "offline" após 15 s sem atualização |
-| F13 | Gráficos históricos | Alta | — | v0.4.0 | Três grandezas em gráfico, com filtro de período |
+| F11 | Dashboard em tempo real | Alta | - | v0.4.0 | A leitura muda no dashboard sem recarregar a página |
+| F12 | Online/offline no painel | Alta | - | v0.4.0 | O dashboard mostra "offline" após 15 s sem atualização |
+| F13 | Gráficos históricos | Alta | - | v0.4.0 | Três grandezas em gráfico, com filtro de período |
 | F14 | Comandos com confirmação | Alta | RGB, OLED | v1.0.0 | Enviar cor, mensagem e limite; o dashboard confirma a execução de cada um |
 | F15 | Eventos e alarmes | Alta | todos | v1.0.0 | Cada alarme/gesto vira um evento com data e hora no banco e nas duas telas |
 | F16 | Auditoria RF passiva | Média | BLE, Wi-Fi | v0.2.0 | Dispositivos e redes classificados por falha; o botão "Ver falhas" explica |
-| F17 | Login no dashboard | Alta | — | v0.4.0 | Sem login, o dashboard não mostra dados; regras barram acesso anônimo |
+| F17 | Login no dashboard | Alta | - | v0.4.0 | Sem login, o dashboard não mostra dados; regras barram acesso anônimo |
 
 ## 6. Interfaces
 
@@ -82,7 +82,7 @@
 **Remota (dashboard).**
 - Login por e-mail e senha.
 - Cartões em tempo real, selo online/offline, gráficos históricos com filtro de período.
-- Comandos: cor do LED, mensagem no OLED, limite de alarme — cada um com estado "enviado → executado".
+- Comandos: cor do LED, mensagem no OLED, limite de alarme, cada um com estado "enviado → executado".
 - Aba de auditoria BLE/Wi-Fi (já construída).
 
 ## 7. Arquitetura e dados
@@ -112,7 +112,7 @@ devices/{deviceId}/
 | BLE + Wi-Fi + HTTPS não cabem na memória do ESP32 | A auditoria RF vira recurso secundário, ligada sob demanda, não junto do envio à nuvem |
 | Pinos do LED RGB e do bar graph não documentados | Descobrir por varredura, como foi feito com o botão |
 | Tempo curto até a apresentação | Entregar o fluxo obrigatório mínimo (um sensor → nuvem → dashboard → comando → atuador) e registrar o resto no CHANGELOG |
-| Rede da escola bloqueia a placa | Usar roteca/hotspot 2,4 GHz próprio |
+| Rede da escola bloqueia a placa | Usar roteador/hotspot 2,4 GHz próprio |
 
 ## 9. Aprimoramentos futuros
 

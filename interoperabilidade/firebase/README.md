@@ -1,4 +1,4 @@
-# Firebase — Sentinela de Laboratório
+# Firebase · Sentinela de Laboratório
 
 Backend do projeto: **Firebase Realtime Database** (plano gratuito Spark), fazendo o papel de broker IoT entre a placa e o dashboard.
 
