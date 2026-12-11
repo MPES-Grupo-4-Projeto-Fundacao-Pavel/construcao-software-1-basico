@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sentinela de Laboratório — Dashboard</title>
+<title>Sentinela de Laboratório · Dashboard</title>
 <style>
   :root {
     --fundo: #f3f4fa; --painel: #ffffff; --borda: #e8eaf1; --texto: #1b1e2b; --fraco: #8b90a3;
@@ -81,7 +81,7 @@
 </form>
 
 <main id="painel" hidden>
-  <div class="alarme-banner" id="alarme">⚠ ALARME — violação detectada na placa. Passe a mão no sensor da placa para reconhecer.</div>
+  <div class="alarme-banner" id="alarme">⚠ ALARME: violação detectada na placa. Passe a mão no sensor da placa para reconhecer.</div>
 
   <div class="grade">
     <div class="card"><h2>Temperatura</h2><div class="valor"><span id="temp">–</span><small> °C</small></div></div>
@@ -126,7 +126,7 @@
     <div class="grafico card"><h3>Som (nível)</h3><div class="ultimo" id="u-som"></div><div id="g-som"></div></div>
   </div>
 </main>
-<footer>Lê o Firebase Realtime Database a cada 2 s. Dispositivo offline após 15 s sem atualização. Projeto MPES 2026.2 — Grupo 4.</footer>
+<footer>Lê o Firebase Realtime Database a cada 2 s. Dispositivo offline após 15 s sem atualização. Projeto MPES 2026.2 · Grupo 4.</footer>
 
 <script>
   const BANCO = "https://mpes-26-2-grupo4-default-rtdb.firebaseio.com";
@@ -288,7 +288,7 @@
       if (!c) return;
       if (c.estado === 'executado' && c.executado_em) {
         const ha = Math.round((Date.now() - c.executado_em) / 1000);
-        $('cmd-status').textContent = `✓ ${c.tipo} ${c.valor} — executado pela placa há ${ha}s`;
+        $('cmd-status').textContent = `✓ ${c.tipo} ${c.valor}: executado pela placa há ${ha}s`;
       } else if (c.estado === 'pendente') {
         $('cmd-status').textContent = `${c.tipo} ${c.valor} · aguardando a placa…`;
       }
