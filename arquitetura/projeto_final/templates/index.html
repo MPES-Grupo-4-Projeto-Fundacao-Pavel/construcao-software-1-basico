@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro de Pessoas · Grupo 4</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: #f5f7fa;
+            color: #1f2933;
+            margin: 0;
+        }
+
+        main {
+            max-width: 720px;
+            margin: 2rem auto;
+            padding: 1.5rem 2rem;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+        }
+
+        h1 { margin-bottom: .2rem; }
+        h2 { font-size: 1.1rem; margin-top: 2rem; }
+        .sub { color: #616e7c; margin-top: 0; }
+
+        form {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: .6rem 1rem;
+            align-items: center;
+        }
+
+        input {
+            font: inherit;
+            padding: .45rem .6rem;
+            border: 1px solid #cbd2d9;
+            border-radius: 6px;
+        }
+
+        button {
+            grid-column: 2;
+            justify-self: start;
+            font: inherit;
+            padding: .5rem 1.4rem;
+            border: 0;
+            border-radius: 6px;
+            background: #0b6e4f;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        button:hover { background: #095c42; }
+
+        .aviso { padding: .6rem .9rem; border-radius: 6px; }
+        .aviso.ok { background: #e3f9e5; color: #0b6e4f; }
+        .aviso.erro { background: #ffe3e3; color: #a61b1b; }
+
+        table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+        th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #e4e7eb; }
+        th { background: #f0f4f8; }
+        .vazio { color: #616e7c; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Cadastro de Pessoas</h1>
+        <p class="sub">Flask + Pandas + CSV · Grupo 4 · MPES 2026.2</p>
+
+        {% if salvo %}
+            <p class="aviso ok">Cadastro de <strong>{{ salvo }}</strong> salvo com sucesso.</p>
+        {% endif %}
+        {% if erro %}
+            <p class="aviso erro">{{ erro }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('salvar') }}" method="POST">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" required value="{{ formulario.nome if formulario }}">
+
+            <label for="idade">Idade</label>
+            <input type="number" id="idade" name="idade" min="0" max="130" required value="{{ formulario.idade if formulario }}">
+
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" required value="{{ formulario.telefone if formulario }}">
+
+            <label for="endereco">Endereço</label>
+            <input type="text" id="endereco" name="endereco" required value="{{ formulario.endereco if formulario }}">
+
+            <label for="hobby">Hobby</label>
+            <input type="text" id="hobby" name="hobby" required value="{{ formulario.hobby if formulario }}">
+
+            <button type="submit">Salvar</button>
+        </form>
+
+        <h2>Pessoas cadastradas ({{ pessoas | length }})</h2>
+        {% if pessoas %}
+            <table>
+                <thead>
+                    <tr>{% for coluna in colunas %}<th>{{ rotulos[coluna] }}</th>{% endfor %}</tr>
+                </thead>
+                <tbody>
+                    {% for pessoa in pessoas %}
+                        <tr>{% for coluna in colunas %}<td>{{ pessoa[coluna] }}</td>{% endfor %}</tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="vazio">Nenhum cadastro ainda. O arquivo data/dados.csv já foi criado e está vazio.</p>
+        {% endif %}
+    </main>
+</body>
+</html>
