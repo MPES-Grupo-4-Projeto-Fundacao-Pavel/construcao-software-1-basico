@@ -2,6 +2,18 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões no [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- O projeto saiu do repositório `arquitetura-basico-flask-pandas` e passou a ficar em `construcao-software-1-basico/arquitetura/`, com o histórico preservado. As tags viraram `arquitetura-v1.0.0` e `arquitetura-v1.0.1`.
+- A imagem Docker passou a se chamar `construcao-software-arquitetura`.
+
+### Adicionado
+
+- Versões em DOCX das atividades de sexta, em `docs/atividades-sexta/`.
+- Scripts de Pandas feitos pelo grupo em aula, em `exercicios/pandas/grupo4/`.
+
 ## [1.0.1] - 2026-12-05
 
 ### Alterado
