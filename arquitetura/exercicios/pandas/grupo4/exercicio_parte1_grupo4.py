@@ -1,10 +1,10 @@
 import pandas as pd
 
 #Arquivo com ponto e vírgula como separador
-df = pd.read_csv('produtos.csv', sep=';', encoding='cp1252')
+df = pd.read_csv('../dados/produtos.csv', sep=';', encoding='cp1252')
 
 #Arquivos com tabulação como separador
-#df = pd.read_csv('produtos.csv', sep='\t', encoding='cp1252')
+#df = pd.read_csv('../dados/produtos.csv', sep='\t', encoding='cp1252')
 
 print(df)
 
