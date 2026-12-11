@@ -6,7 +6,7 @@
 
 x-imagem: &imagem
   build: .
-  image: arquitetura-basico-flask-pandas
+  image: construcao-software-arquitetura
 
 services:
   cadastro:

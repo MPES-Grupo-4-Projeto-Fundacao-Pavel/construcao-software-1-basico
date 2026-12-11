@@ -5,7 +5,10 @@ Trabalho da disciplina de **Arquitetura (Básico)**: uma aplicação web em Flas
 **Módulo:** Construção de Software I (Básico), MPES 2026.2, CESAR School
 **Grupo:** Grupo 4 · Projeto Fundação Pável
 **Professor:** Walter Seiffert
-**Aulas:** 04/12/2026 (sex) e 05/12/2026 (sáb)
+**Aulas:** 04/12/2026 (sex) e 05/12/2026 (sáb), online
+**Horários:** Sexta: 14h às 17h e 18h às 21h · Sábado: 08h às 12h e 13h às 18h
+
+> Este projeto ficava no repositório `arquitetura-basico-flask-pandas`, que foi arquivado. O histórico de commits veio junto, e as versões agora são as tags `arquitetura-v1.0.0` e `arquitetura-v1.0.1`.
 
 ![Tela do cadastro](docs/tela-cadastro.jpg)
 
@@ -18,7 +21,8 @@ Trabalho da disciplina de **Arquitetura (Básico)**: uma aplicação web em Flas
 | Exercícios de Pandas (aula 2) | [`exercicios/pandas/`](exercicios/pandas/) | feito |
 | Exercícios de Flask (aula 3) | [`exercicios/flask/`](exercicios/flask/) | feito |
 | Testes automatizados | [`tests/`](tests/) e seção [Checklist de requisitos e evidências](#checklist-de-requisitos-e-evidências) | 25 testes passando |
-| Atividades de sexta: caso de uso "Acessar o Instagram" e diagrama de classes da locadora | [`docs/atividades-sexta/`](docs/atividades-sexta/) | entregues no Classroom em 04/12 |
+| Atividades de sexta: caso de uso "Acessar o Instagram" e diagrama de classes da locadora (PDF e DOCX) | [`docs/atividades-sexta/`](docs/atividades-sexta/) | entregues no Classroom em 04/12 |
+| Scripts de Pandas feitos pelo grupo em aula | [`exercicios/pandas/grupo4/`](exercicios/pandas/grupo4/) | feito |
 | Docker: aplicação inteira com um comando | [`Dockerfile`](Dockerfile) e [`docker-compose.yml`](docker-compose.yml) | feito |
 | CHANGELOG e versão | [`CHANGELOG.md`](CHANGELOG.md) e seção [Versões](#versões) | feito |
 
@@ -62,7 +66,7 @@ Os diagramas de casos de uso, a ficha do UC01, o diagrama de classes, o diagrama
 ## Estrutura
 
 ```
-arquitetura-basico-flask-pandas/
+arquitetura/
 ├── README.md
 ├── CHANGELOG.md
 ├── requirements.txt          flask, pandas e pytest
@@ -74,14 +78,15 @@ arquitetura-basico-flask-pandas/
 │   └── templates/index.html  formulário, tabela e estilo da página
 ├── exercicios/
 │   ├── pandas/               alunos.py, produtos.py, relatorios.py, leitura.py e dados/ (CSVs da aula)
+│   │   └── grupo4/           scripts feitos pelo grupo em aula (DataFrame de alunos e produtos.csv)
 │   └── flask/                app.py com as rotas dos exercícios e templates/index.html
 ├── tests/                    testes do trabalho final e dos exercícios
-└── docs/                     arquitetura, print da tela e atividades de sexta
+└── docs/                     arquitetura, print da tela e atividades de sexta (PDF e DOCX)
 ```
 
 ## Como rodar com Docker (recomendado)
 
-Só é preciso ter o [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado. Não precisa de Python na máquina. Os comandos são os mesmos no Windows, no macOS e no Linux, rodados na raiz do repositório:
+Só é preciso ter o [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado. Não precisa de Python na máquina. Os comandos são os mesmos no Windows, no macOS e no Linux, rodados dentro da pasta `arquitetura/`:
 
 ```bash
 docker compose up --build
@@ -147,6 +152,15 @@ python produtos.py     # exercício 2: análise do produtos.csv
 python relatorios.py   # exercício 3: merge das 4 bases e 4 relatórios em saida/
 ```
 
+Os scripts que o grupo escreveu durante a aula estão em `grupo4/` e também rodam de dentro da própria pasta:
+
+```bash
+cd exercicios/pandas/grupo4
+python dataframe_alunos_grupo4.py
+python exercicio_parte1_grupo4.py
+python exercicio_parte2_grupo4.py
+```
+
 Resultados com os dados da aula:
 
 | Exercício | Pergunta | Resposta |
@@ -187,6 +201,8 @@ A página inicial tem um botão para cada exercício:
 O exercício "Juntando tudo" dos slides virou o trabalho final.
 
 ## Testes
+
+De dentro da pasta `arquitetura/`:
 
 ```bash
 python -m pytest -v

@@ -8,7 +8,7 @@ Repositório do **Grupo 4 (Projeto Fundação Pável)** para o módulo **Constru
 |---|---|---|
 | [Gestão](./gestao/) | Allan Araujo | 23/10/2026 (sex) e 24/10/2026 (sáb) |
 | [Requisitos](./requisitos/) | Rodrigo Medeiros | 06/11/2026 (sex) e 07/11/2026 (sáb) |
-| [Arquitetura](./arquitetura/) | Walter Seiffert | 13/11/2026 (sex) e 14/11/2026 (sáb) |
+| [Arquitetura](./arquitetura/) | Walter Seiffert | 04/12/2026 (sex) e 05/12/2026 (sáb) |
 | [Interoperabilidade](./interoperabilidade/) | Fernando Carvalho | 27/11/2026 (sex) e 28/11/2026 (sáb) |
 
 **Horários dos encontros:** Sexta: 14h às 17h e 18h às 21h · Sábado: 08h às 12h e 13h às 18h
@@ -24,7 +24,7 @@ Fonte: calendário MPES 2026.2 (versão "em construção", atualizada em 21/10/2
 construcao-software-1-basico/
 ├── gestao/
 ├── requisitos/
-├── arquitetura/
+├── arquitetura/        (cadastro com Flask + Pandas + CSV, exercícios e testes)
 ├── interoperabilidade/
 └── .github/   (modelos de issue e PR)
 ```
