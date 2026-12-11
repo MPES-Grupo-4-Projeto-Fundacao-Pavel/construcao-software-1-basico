@@ -14,6 +14,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Versões em DOCX das atividades de sexta, em `docs/atividades-sexta/`.
 - Scripts de Pandas feitos pelo grupo em aula, em `exercicios/pandas/grupo4/`.
 
+### Corrigido
+
+- Os scripts de `exercicios/pandas/grupo4/` leem `produtos.csv` em `cp850`, como o `leitura.py`. Em `cp1252`, "Calças" saía como "Cal‡as". As contas não mudam.
+
 ## [1.0.1] - 2026-12-05
 
 ### Alterado
