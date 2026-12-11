@@ -1,6 +1,6 @@
 # Construção de Software I (Básico)
 
-Repositório do **Grupo 4 (Projeto Fundação Pável)** para o módulo **Construção de Software I (Básico)** do Mestrado Profissional em Engenharia de Software (MPES 2026.2) da CESAR School.
+Repositório do **Grupo 4 (Projeto Fundação Pavel)** para o módulo **Construção de Software I (Básico)** do Mestrado Profissional em Engenharia de Software (MPES 2026.2) da CESAR School.
 
 ## Matérias
 
