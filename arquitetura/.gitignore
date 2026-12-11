@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+projeto_final/data/dados.csv
+exercicios/pandas/saida/

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercícios Flask · Grupo 4</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #1f2933; }
+        section { border: 1px solid #d9e2ec; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+        h1 { font-size: 1.4rem; }
+        h2 { font-size: 1rem; margin-top: 0; }
+        input, button { font: inherit; padding: .35rem .6rem; }
+        p.saida { color: #0b6e4f; font-weight: 600; min-height: 1.2em; }
+    </style>
+    <script>
+        async function mostrar(resposta, idSaida) {
+            const dados = await resposta.json();
+            document.getElementById(idSaida).textContent =
+                dados.mensagem ?? dados.data_hora_servidor;
+        }
+        function buscarData()      { fetch('/data').then(r => mostrar(r, 'saida-data')); }
+        function buscarMensagem()  { fetch('/mensagem').then(r => mostrar(r, 'saida-mensagem')); }
+        function saudacaoGet() {
+            const nome = document.getElementById('nome-get').value;
+            fetch('/saudacao?nome=' + encodeURIComponent(nome)).then(r => mostrar(r, 'saida-get'));
+        }
+        function postJson(url, corpo, idSaida) {
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(corpo)
+            }).then(r => mostrar(r, idSaida));
+        }
+        function saudacaoPost() {
+            postJson('/saudacao', { nome: document.getElementById('nome-post').value }, 'saida-post');
+        }
+        function enviarIdade() {
+            postJson('/verificar_idade', { idade: document.getElementById('idade').value }, 'saida-idade');
+        }
+    </script>
+</head>
+<body>
+    <h1>Exercícios Flask · Grupo 4</h1>
+
+    <section>
+        <h2>1. Data do servidor (GET /data)</h2>
+        <button onclick="buscarData()">Buscar data</button>
+        <p class="saida" id="saida-data"></p>
+    </section>
+
+    <section>
+        <h2>2. Mensagem do servidor (GET /mensagem)</h2>
+        <button onclick="buscarMensagem()">Buscar mensagem</button>
+        <p class="saida" id="saida-mensagem"></p>
+    </section>
+
+    <section>
+        <h2>3. Saudação via GET</h2>
+        <input type="text" id="nome-get" placeholder="Seu nome">
+        <button onclick="saudacaoGet()">Enviar</button>
+        <p class="saida" id="saida-get"></p>
+    </section>
+
+    <section>
+        <h2>4. Saudação via POST</h2>
+        <input type="text" id="nome-post" placeholder="Seu nome">
+        <button onclick="saudacaoPost()">Enviar</button>
+        <p class="saida" id="saida-post"></p>
+    </section>
+
+    <section>
+        <h2>5. Verificar idade via POST</h2>
+        <input type="number" id="idade" min="0" placeholder="Sua idade">
+        <button onclick="enviarIdade()">Enviar</button>
+        <p class="saida" id="saida-idade"></p>
+    </section>
+</body>
+</html>

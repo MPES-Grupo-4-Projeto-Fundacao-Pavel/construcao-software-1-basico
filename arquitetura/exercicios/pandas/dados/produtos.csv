@@ -1,0 +1,31 @@
+Codigo_produto;Codigo_marca;Codigo_categoria;Codigo_fornecedor;Descricao;Quantidade;Valor_custo;Valor_Estoque;Valor_venda
+1;1;1;1;Corrida;10;152,00;1520,00;182,40
+2;7;10;2;Vestido praia;8;84,00;672,00;100,80
+3;8;2;4;Camisa sport;25;36,00;900,00;43,20
+4;9;9;1;Short de lycra;50;42,00;2100,00;50,40
+5;6;7;5;Jaqueta de basquete;34;102,00;3468,00;122,40
+6;4;4;6;Oculos de Surf;62;75,00;4650,00;90,00
+7;3;1;7;Tenis de corrida indoor;64;432,00;27648,00;518,40
+8;8;5;3;Meias soquete;36;25,00;900,00;30,00
+9;2;7;8;Bota de basquete;52;765,00;39780,00;918,00
+10;7;3;10;Cal‡as jeans;24;125,00;3000,00;150,00
+11;10;4;9;Oculos de skate;15;64,00;960,00;76,80
+12;5;5;5;Meias de bale;35;21,00;735,00;25,20
+13;3;9;6;Short de muai-thai;47;43,00;2021,00;51,60
+14;5;6;7;Jaquetas de frio;42;68,00;2856,00;81,60
+15;9;8;3;Sandalia emborrachada;21;79,00;1659,00;94,80
+16;7;2;8;Camias polo;19;49,00;931,00;58,80
+17;8;6;10;Jaqueta jeans;10;38,00;380,00;45,60
+18;2;8;9;Sandalias de praia;9;41,00;369,00;49,20
+19;9;1;9;Tenis de caminhada tracker;58;65,00;3770,00;78,00
+20;9;3;9;Cal‡as de montanhismo;47;25,00;1175,00;30,00
+21;11;1;7;Camisas Polo Sport;32;52,00;1664,00;62,40
+22;4;4;3;Oculos de Surf;62;75,00;4650,00;90,00
+23;3;1;8;Tenis de corrida indoor;64;432,00;27648,00;518,40
+24;8;5;5;Meias soquete;36;25,00;900,00;30,00
+25;2;7;6;Bota de basquete;52;765,00;39780,00;918,00
+26;7;3;7;Cal‡as jeans;24;125,00;3000,00;150,00
+27;10;4;3;Oculos de skate;15;64,00;960,00;76,80
+28;5;5;8;Meias de bale;35;21,00;735,00;25,20
+29;3;9;10;Short de muai-thai;47;43,00;2021,00;51,60
+30;11;1;9;Camisas Polo Sport;32;52,00;1664,00;62,40
