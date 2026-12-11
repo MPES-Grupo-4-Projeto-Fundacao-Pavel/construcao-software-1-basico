@@ -8,8 +8,8 @@ Repositório do **Grupo 4 (Projeto Fundação Pavel)** para o módulo **Constru�
 |---|---|---|
 | [Gestão](./gestao/) | Allan Araujo | 23/10/2026 (sex) e 24/10/2026 (sáb) |
 | [Requisitos](./requisitos/) | Rodrigo Medeiros | 06/11/2026 (sex) e 07/11/2026 (sáb) |
-| [Arquitetura](./arquitetura/) | Walter Seiffert | 04/12/2026 (sex) e 05/12/2026 (sáb) |
 | [Interoperabilidade](./interoperabilidade/) | Fernando Carvalho | 27/11/2026 (sex) e 28/11/2026 (sáb) |
+| [Arquitetura](./arquitetura/) | Walter Seiffert | 04/12/2026 (sex) e 05/12/2026 (sáb), online, remarcada de 13 e 14/11 |
 
 **Horários dos encontros:** Sexta: 14h às 17h e 18h às 21h · Sábado: 08h às 12h e 13h às 18h
 
